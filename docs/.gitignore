@@ -1,0 +1,37 @@
+# MATLAB / Simulink generated files
+*.asv
+*.autosave
+*.slxc
+slprj/
+*_ert_rtw/
+*_grt_rtw/
+codegen/
+
+# STM32CubeIDE build directories
+Debug/
+Release/
+
+# Compiled binaries and build artifacts
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+*.exe
+
+# IDE workspace files
+.metadata/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~
