@@ -38,7 +38,7 @@ where:
 * $\frac{dw}{dt}$: Rate of change of motor speed with respect to time (RPM/s)
 * $\tau$: Time constant (seconds)
 * $K$: Motor model gain
-* $D$: Normalized duty cycle
+* $D$: Normalized duty cycle 
 
 - It is called a first-order model because the highest derivative in the equation is the first derivative.
 

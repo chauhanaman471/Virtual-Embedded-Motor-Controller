@@ -23,6 +23,7 @@
         - PWM frequency = 1kHz
         - supply voltage = 12V (illustrative example, we are not physically powering a motor)
         - Average voltage applied to the motor (Assuming ideal PWM motor driver) = D x supply voltage where D is normalised duty cycle (between 0 and 1)
+        - Normalised Duty Cycle : PWM duty cycle expressed as a dimensionless value between 0 and 1 instead of a percentage between 0% and 100%. Normalization simplifies mathematical modelling and software implementation.
         - maximum speed of motor with no load = 3000 RPM i.e. 100% duty cycle
             - with speed = 1500 RPM, duty cycle = 50%
             - with speed = 2250 RPM, duty cycle = 75%
