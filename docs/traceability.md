@@ -10,7 +10,7 @@ The traceability matrix will be updated throughout the development lifecycle as 
 
 | Requirement ID | Milestone | Test Case ID | Status | Evidence |
 |---|---|---|---|---|
-| REQ-PLT-001 | M01 | TC-PLT-001 | Pending | TBD |
+| REQ-PLT-001 | M01 | TC-PLT-001, TC-PLT-004 | Pending | TBD |
 | REQ-PLT-002 | M01 | TC-PLT-002 | Pending | TBD |
 | REQ-PLT-003 | M01 | TC-PLT-003 | Pending | TBD |
 | REQ-CTL-001 | M02 | TC-MIL-001 | Pending | TBD |

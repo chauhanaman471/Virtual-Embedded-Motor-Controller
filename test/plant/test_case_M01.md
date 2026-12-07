@@ -1,0 +1,119 @@
+# Test case for Milestone 01 
+## TC-PLT-001 
+- Test Case objective: To verify motor speed at different PWM duty cycles with 0 load
+- Requirement ID: REQ_PLT_001
+- Initial conditions for the test:
+    - Motor gain = 3000 RPM/unit duty cycle
+    - Time constant = 0.5 seconds
+    - Initial motor speed = 0 RPM
+    - External load = d = 0 RPM
+    - Simulation duration = 5 seconds per input
+- Test procedure:
+    - Open the virtual DC motor plant model in Simulink.
+    - Configure the motor parameters as specified in the preconditions.
+    - Set the normalized PWM duty cycle according to the test input.
+    - Run the simulation for 5 seconds.
+    - Record the motor speed at the end of the simulation.
+    - Compare the actual motor speed with the expected speed.
+    - Reset the simulation and repeat for each test input.
+- Expected results:
+    - For normalised duty cycle D = 0 , expected speed (w) = 3000 x 0 = 0 RPM
+    - For normalised duty cycle D = 0.25 , expected speed (w) = 3000 x 0.25 = 750 RPM
+    - For normalised duty cycle D = 0.5 , expected speed (w) = 3000 x 0.5 = 1500 RPM
+    - For normalised duty cycle D = 0.75 , expected speed (w) = 3000 x 0.75 = 2250 RPM
+- Acceptance criteria: 
+    - The absolute difference between the actual and expected motor speed shall not exceed 1 RPM for each test input.
+    - All test inputs must satisfy the acceptance criteria for the test case to pass.
+- Overall Test status: Pending
+
+## TC-PLT-002
+- Test Case objective: To verify maximum motor speed at 0 load
+- Requirement ID: REQ_PLT_002
+- Initial conditions for the test:
+    - Motor gain = 3000 RPM/unit duty cycle
+    - Time constant = 0.5 seconds
+    - Initial motor speed = 0 RPM
+    - External load = d = 0 RPM
+    - Simulation duration = 5 seconds per input
+- Test procedure:
+    - Open the virtual DC motor plant model in Simulink.
+    - Configure the motor parameters as specified in the preconditions.
+    - Set the normalized PWM duty cycle as maximum i.e. 1
+    - Run the simulation for 5 seconds.
+    - Record the motor speed at the end of the simulation.
+    - Compare the actual motor speed with the expected speed.
+    - Reset the simulation and repeat for each test input.
+- Expected results:
+    - For normalised duty cycle D = 1 , expected maximum speed (w) = 3000 x 1 = 3000 RPM
+- Acceptance criteria: 
+    - The absolute difference between the actual and expected motor speed shall not exceed 1 RPM for each test input.
+    - All test inputs must satisfy the acceptance criteria for the test case to pass.
+- Overall Test status: Pending
+
+## TC-PLT-003
+- Test Case objective: To verify motor have a configurable time constant with an initial value of 0.5 seconds.
+- Requirement ID: REQ_PLT_003
+- Initial conditions for the test:
+    - Motor gain = 3000 RPM/unit duty cycle
+    - Time constant to test = 0.5 and 1 second
+    - Initial motor speed = 0 RPM
+    - External load = d = 0 RPM
+    - Proposed simulation duration = 10 seconds
+    - Normalised duty cycle = D = 0.5
+- Test procedure:
+    - Open the virtual DC motor plant model in Simulink.
+    - Verify that the default time constant is 0.5 seconds.
+    - Configure the motor parameters as specified in the preconditions.
+    - Apply the normalised duty cycle at t = 0 seconds.
+    - Run the simulation for 10 seconds with a time constant of 0.5 seconds.
+    - Record the motor speed at t = 0.5, 2.5 and 10 seconds.
+    - Change the time constant to 1 second.
+    - Reset and run the simulation for 10 seconds.
+    - Record the motor speed at t = 1, 5 and 10 seconds.
+    - Compare the actual motor speeds with the expected speeds.
+    - Restore the default time constant of 0.5 seconds.
+- Expected results:
+    - tau = 0.5, expected speed = w = K * D * (1 - exp(-t/tau)) where t = 0.5 sec = 948.18 RPM 
+    - tau = 0.5, expected speed = w = K * D * (1 - exp(-t/tau)) where t = 2.5 sec = 1489.89 RPM
+    - tau = 0.5, expected speed = w = K * D * (1 - exp(-t/tau)) where t = 10 sec = 1500 RPM
+
+    - tau = 1.0, expected speed = w = K * D * (1 - exp(-t/tau)) where t = 1 sec = 948.18 RPM 
+    - tau = 1.0, expected speed = w = K * D * (1 - exp(-t/tau)) where t = 5 sec = 1489.89 RPM
+    - tau = 1.0, expected speed = w = K * D * (1 - exp(-t/tau)) where t = 10 sec = 1499.93 RPM 
+- Acceptance criteria: 
+    - Default time constant shall be 0.5 seconds
+    - Time constant shall be configurable to 1 second 
+    - The absolute difference between the actual and expected motor speed shall not exceed 1 RPM for each test input.
+    - All test inputs must satisfy the acceptance criteria for the test case to pass.
+- Overall Test status: Pending
+
+## TC-PLT-004
+- Test Case objective: To verify motor speed based on the supplied PWM duty cycle based on external load disturbance
+- Requirement ID: REQ_PLT_001
+- Initial conditions for the test:
+    - Motor gain = 3000 RPM/unit duty cycle
+    - Time constant to test = 0.5
+    - Initial motor speed = 0 RPM
+    - Initial external load = 0 RPM
+    - Applied External load = d = 600 RPM
+    - Proposed simulation duration = 15 seconds
+    - Normalised duty cycle = D = 0.5
+- Test procedure:
+    - Configure the motor parameters according to the preconditions.
+    - Apply a constant normalized duty cycle of 0.5 from t = 0 seconds.
+    - Run the motor without external load for the first 5 seconds.
+    - Apply an equivalent load disturbance of 600 RPM at t = 5 seconds.
+    - Remove the external load disturbance at t = 10 seconds.
+    - End the simulation at t = 15 seconds.
+    - Record the motor speed at t = 5, 10 and 15 seconds.
+    - Compare actual results with expected results.
+- Expected results:
+    - Measurement time = 5 second, load = 0 RPM, duty cycle = 0.5, expected speed = KD -d = 3000x0.5 = 1500 RPM
+    - Measurement time = 10 second, load = 600 RPM, duty cycle = 0.5, expected speed = KD -d = 3000x0.5 - 600 = 900 RPM
+    - Measurement time = 15 second, load = 0 RPM, duty cycle = 0.5, expected speed = KD -d = 3000x0.5 = 1500 RPM
+- Acceptance criteria: 
+    - Motor speed shall decrease gradually after applying the external load.
+    - Motor speed shall increase gradually after removing the external load.
+    - PWM duty cycle shall remain constant at 0.5 throughout the simulation.
+    - All acceptance criteria must be satisfied for the test case to pass.
+- Overall Test status: Pending
